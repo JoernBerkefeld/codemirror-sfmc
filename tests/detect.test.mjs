@@ -12,14 +12,15 @@ test('detects ampscript from inline delimiter', () => {
 
 test('detects ssjs from runat server', () => {
     assert.strictEqual(
-        detectTemplateLanguage('<script runat="server">Platform.Variable.SetValue("a",1);</script>'),
-        'ssjs',
+        detectTemplateLanguage(
+            '<script runat="server">Platform.Variable.SetValue("a",1);</script>'
+        ),
+        'ssjs'
     );
 });
 
 test('ampscript wins over ssjs when both present', () => {
-    const html =
-        '%%[ SET @x = 1 ]%%<script runat="server">var x = 1;</script>';
+    const html = '%%[ SET @x = 1 ]%%<script runat="server">var x = 1;</script>';
     assert.strictEqual(detectTemplateLanguage(html), 'ampscript');
 });
 

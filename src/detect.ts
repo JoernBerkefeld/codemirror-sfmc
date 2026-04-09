@@ -16,11 +16,14 @@ const SSJS_MARKER = /<script\s[^>]*runat\s*=\s*["']server["']/i;
 
 function matchesAny(text: string, markers: (string | RegExp)[]): boolean {
     return markers.some((marker) =>
-        typeof marker === 'string' ? text.includes(marker) : marker.test(text),
+        typeof marker === 'string' ? text.includes(marker) : marker.test(text)
     );
 }
 
-/** Whether the template contains AMPscript or SSJS markers (VS Code switches HTML document language the same way). */
+/**
+ * Whether the template contains AMPscript or SSJS markers (VS Code switches HTML document language the same way).
+ * @param text
+ */
 export function detectTemplateLanguage(text: string): TemplateMarkerKind {
     if (matchesAny(text, AMPSCRIPT_MARKERS)) {
         return 'ampscript';
@@ -34,6 +37,7 @@ export function detectTemplateLanguage(text: string): TemplateMarkerKind {
 /**
  * Map detection to `sfmc-language-lsp` document language ids.
  * Returns `null` when there is no AMPscript/SSJS context (plain HTML).
+ * @param kind
  */
 export function templateKindToLanguageId(kind: TemplateMarkerKind): 'ampscript' | 'ssjs' | null {
     if (kind === 'none') {

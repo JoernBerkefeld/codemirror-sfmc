@@ -5,7 +5,11 @@ import {
     type CompletionContext,
 } from '@codemirror/autocomplete';
 import { CompletionItem, InsertTextFormat } from 'vscode-languageserver-types';
-import { sfmcLanguageService, type SfmcLanguageService, type DocumentContext } from 'sfmc-language-lsp';
+import {
+    sfmcLanguageService,
+    type SfmcLanguageService,
+    type DocumentContext,
+} from 'sfmc-language-lsp';
 import { offsetToPosition } from './position.js';
 import { templateKindToLanguageId, detectTemplateLanguage } from './detect.js';
 
@@ -40,6 +44,7 @@ export interface SfmcAutocompleteOptions {
 /**
  * CodeMirror autocompletion source wired to `SfmcLanguageService`.
  * Only returns items when the template is detected as AMPscript or SSJS (same markers as VS Code).
+ * @param options
  */
 export function sfmcAutocomplete(options: SfmcAutocompleteOptions = {}) {
     const service = options.service ?? sfmcLanguageService;
@@ -54,7 +59,11 @@ export function sfmcAutocomplete(options: SfmcAutocompleteOptions = {}) {
                     return null;
                 }
                 const pos = offsetToPosition(text, context.pos);
-                const doc: DocumentContext = { text, languageId: langId, uri: 'template://embedded' };
+                const doc: DocumentContext = {
+                    text,
+                    languageId: langId,
+                    uri: 'template://embedded',
+                };
                 const items = service.getCompletions(doc, pos);
                 if (!items.length) {
                     return null;
@@ -70,6 +79,9 @@ export function sfmcAutocomplete(options: SfmcAutocompleteOptions = {}) {
     });
 }
 
-export function resolveSfmcCompletion(service: SfmcLanguageService, item: CompletionItem): CompletionItem {
+export function resolveSfmcCompletion(
+    service: SfmcLanguageService,
+    item: CompletionItem
+): CompletionItem {
     return service.resolveCompletion(item);
 }
