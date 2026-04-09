@@ -21,5 +21,5 @@ export const sfmcEditorTheme = EditorView.theme(
             color: '#808080',
         },
     },
-    { dark: true },
+    { dark: true }
 );

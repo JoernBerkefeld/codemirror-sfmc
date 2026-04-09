@@ -1,5 +1,11 @@
 import { RangeSetBuilder } from '@codemirror/state';
-import { Decoration, type DecorationSet, EditorView, ViewPlugin, type ViewUpdate } from '@codemirror/view';
+import {
+    Decoration,
+    type DecorationSet,
+    EditorView,
+    ViewPlugin,
+    type ViewUpdate,
+} from '@codemirror/view';
 
 type ClassName =
     | 'sfmc-amp-block'
@@ -24,12 +30,12 @@ function collectSpans(text: string): Span[] {
     };
 
     let m: RegExpExecArray | null;
-    const ampBlockClosed = /\%\%\[[\s\S]*?\]\%\%/g;
+    const ampBlockClosed = /%%\[[\s\S]*?\]%%/g;
     while ((m = ampBlockClosed.exec(text)) !== null) {
         add(m.index, m.index + m[0].length, 'sfmc-amp-block');
     }
 
-    const ampInlineClosed = /\%\%=[\s\S]*?=\%\%/g;
+    const ampInlineClosed = /%%=[\s\S]*?=%%/g;
     while ((m = ampInlineClosed.exec(text)) !== null) {
         add(m.index, m.index + m[0].length, 'sfmc-amp-inline');
     }
@@ -56,7 +62,10 @@ function collectSpans(text: string): Span[] {
     return mergeOverlapping(spans);
 }
 
-/** Drop overlaps by keeping the first span (already sorted). */
+/**
+ * Drop overlaps by keeping the first span (already sorted).
+ * @param spans
+ */
 function mergeOverlapping(spans: Span[]): Span[] {
     const out: Span[] = [];
     let lastEnd = -1;
@@ -94,5 +103,5 @@ export const sfmcTemplateHighlightPlugin = ViewPlugin.fromClass(
     },
     {
         decorations: (v) => v.decorations,
-    },
+    }
 );
